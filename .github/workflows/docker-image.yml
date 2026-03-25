@@ -13,7 +13,7 @@ jobs:
 
     steps:
     - name: Azure Container Registry Login
-      uses: Azure/docker-login@83efeb77770c98b620c73055fbb59b2847e17dc0 # v1
+      uses: Azure/docker-login@5aa5a256d3c9d50564e32a54e2d31bee24c4cd83 # v1
       with:
         # Container registry username
         username: ${{ secrets.ACR_USERNAME }}
