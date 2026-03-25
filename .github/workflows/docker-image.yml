@@ -13,7 +13,7 @@ jobs:
 
     steps:
     - name: Azure Container Registry Login
-      uses: Azure/docker-login@v1
+      uses: Azure/docker-login@83efeb77770c98b620c73055fbb59b2847e17dc0 # v1
       with:
         # Container registry username
         username: ${{ secrets.ACR_USERNAME }}
@@ -21,8 +21,8 @@ jobs:
         password: ${{ secrets.ACR_PASSWORD }}
         # Container registry server url
         login-server: ${{ secrets.ACR_LOGIN_SERVER }}
-        
-    - uses: actions/checkout@v3
+
+    - uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3.6.0
     - name: Build the Docker image
       run:         
         docker build . --file WebApp.Dockerfile --tag fruoccopublic.azurecr.io/sample-app-aoai-chatgpt:$(date +'%Y-%m-%d')_$GITHUB_RUN_NUMBER;
